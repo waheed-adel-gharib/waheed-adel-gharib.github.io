@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصنع كوبيات تيكاوي</title>
+<style>
+.sm-app.sm-factory {
+    --sm-bg: #1b232b; --sm-panel: #232d36; --sm-panel-2: #2b3742; --sm-ink: #eef2f5; --sm-muted: #9fb0bd;
+    --sm-line: #3a4753; --sm-accent: #c2601c; --sm-on-accent: #ffffff; --sm-radius: 4px;
+    --sm-head-bg: #2b3742; --sm-head-ink: #f0e6dd;
+    --sm-font: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Kufi Arabic", Arial, sans-serif;
+}
+
+.sm-factory .sm-table th { border-bottom: 1px solid #c2601c; letter-spacing: .02em; }
+.sm-factory .sm-kpi-value { font-size: 22px; }
+.sm-factory .sm-btn { border-radius: 4px; letter-spacing: .01em; }
+.sm-factory .sm-navlink { border-radius: 4px; }
+.sm-factory .sm-title { text-transform: none; border-inline-start: 4px solid #c2601c; }
+
+
+.sm-app {
+    background: var(--sm-bg);
+    color: var(--sm-ink);
+    font-family: var(--sm-font);
+    padding: 18px 16px 20px;
+    border-radius: 12px;
+    direction: rtl;
+}
+
+.sm-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--sm-line);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+}
+.sm-shop { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
+.sm-tag { font-size: 13px; color: var(--sm-muted); margin-top: 4px; }
+.sm-badge {
+    font-size: 11px; font-weight: 700; color: var(--sm-on-accent);
+    background: var(--sm-accent); border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+}
+
+.sm-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.sm-nav {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+    border-bottom: 1px solid var(--sm-line);
+}
+.sm-navlink {
+    display: block; box-sizing: border-box; flex: 0 0 auto; text-decoration: none; font-size: 13px; font-weight: 600;
+    color: var(--sm-ink); background: var(--sm-panel); border: 1px solid var(--sm-line);
+    border-radius: var(--sm-radius); padding: 8px 12px; white-space: nowrap;
+}
+.sm-navlink:hover { border-color: var(--sm-accent); }
+.sm-navlink.sm-on { background: var(--sm-accent); color: var(--sm-on-accent); border-color: var(--sm-accent); }
+
+.sm-main { min-width: 0; }
+.sm-screen { display: flex; flex-direction: column; gap: 14px; }
+.sm-head { border-inline-start: 3px solid var(--sm-accent); padding-inline-start: 10px; }
+.sm-title { font-size: 19px; font-weight: 800; margin: 0; }
+.sm-note { font-size: 12.5px; color: var(--sm-muted); margin: 4px 0 0; }
+
+.sm-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sm-kpi {
+    background: var(--sm-panel); border: 1px solid var(--sm-line);
+    border-radius: var(--sm-radius); padding: 12px;
+    display: flex; flex-direction: column; gap: 6px;
+}
+.sm-kpi-label { font-size: 12px; color: var(--sm-muted); }
+.sm-kpi-value {
+    font-size: 20px; font-weight: 800; color: var(--sm-accent);
+    font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px;
+}
+.sm-kpi-unit { font-size: 11px; font-style: normal; color: var(--sm-muted); }
+
+.sm-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.sm-panel {
+    background: var(--sm-panel); border: 1px solid var(--sm-line);
+    border-radius: var(--sm-radius); padding: 12px;
+}
+.sm-panel-title { font-size: 14px; font-weight: 700; margin: 0 0 8px; }
+
+.sm-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
+.sm-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sm-table th {
+    background: var(--sm-head-bg); color: var(--sm-head-ink);
+    font-weight: 700; font-size: 12px; text-align: start; padding: 7px 8px; white-space: nowrap;
+}
+.sm-table td { padding: 7px 8px; border-bottom: 1px solid var(--sm-line); vertical-align: middle; }
+.sm-table tbody tr:nth-child(even) { background: var(--sm-panel-2); }
+.sm-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sm-empty { color: var(--sm-muted); text-align: center; padding: 16px 8px; }
+
+.sm-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sm-bars li { display: grid; grid-template-columns: 82px minmax(0, 1fr) 74px; align-items: center; gap: 8px; font-size: 12px; }
+.sm-bar { background: var(--sm-panel-2); border-radius: 999px; height: 10px; overflow: hidden; display: block; }
+.sm-bar i { display: block; height: 100%; background: var(--sm-accent); }
+.sm-bar-val { font-variant-numeric: tabular-nums; text-align: start; color: var(--sm-muted); }
+
+.sm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sm-btn {
+    font-family: var(--sm-font); font-size: 13px; font-weight: 700;
+    background: var(--sm-accent); color: var(--sm-on-accent);
+    border: 1px solid var(--sm-accent); border-radius: var(--sm-radius);
+    padding: 10px 14px; cursor: pointer; text-decoration: none; display: inline-block;
+    min-height: 40px;
+}
+.sm-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.sm-btn-ghost { background: transparent; color: var(--sm-ink); border-color: var(--sm-line); }
+.sm-btn-ghost:hover { border-color: var(--sm-accent); }
+
+.sm-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.sm-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--sm-muted); }
+.sm-field input, .sm-field select {
+    font-family: var(--sm-font); font-size: 13px; color: var(--sm-ink);
+    background: var(--sm-panel-2); border: 1px solid var(--sm-line);
+    border-radius: var(--sm-radius); padding: 9px 10px; min-height: 40px;
+}
+.sm-field input[readonly] { color: var(--sm-muted); }
+.sm-addrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: end; }
+.sm-grow { min-width: 0; }
+.sm-qty input { max-width: 100%; }
+.sm-qty-input {
+    width: 68px; font-family: var(--sm-font); font-size: 13px; color: var(--sm-ink);
+    background: var(--sm-panel-2); border: 1px solid var(--sm-line);
+    border-radius: var(--sm-radius); padding: 6px 8px;
+}
+.sm-del {
+    background: transparent; border: 1px solid var(--sm-line); color: var(--sm-ink);
+    border-radius: 999px; width: 28px; height: 28px; cursor: pointer; font-size: 15px; line-height: 1;
+}
+.sm-totals { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.sm-sum {
+    background: var(--sm-panel); border: 1px solid var(--sm-line);
+    border-radius: var(--sm-radius); padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 6px; font-size: 13px;
+}
+.sm-sum > div { display: flex; justify-content: space-between; gap: 12px; }
+.sm-sum b { font-variant-numeric: tabular-nums; }
+.sm-sum .sm-due { border-top: 1px solid var(--sm-line); padding-top: 6px; font-size: 15px; }
+.sm-sum .sm-due b { color: var(--sm-accent); }
+
+.sm-searchrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.sm-count { font-size: 12px; color: var(--sm-muted); padding-bottom: 10px; }
+.sm-link {
+    background: none; border: 0; color: var(--sm-accent); font-family: var(--sm-font);
+    font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: underline; padding: 4px;
+}
+.sm-hint { font-size: 12px; color: var(--sm-muted); }
+.sm-foot { font-size: 11.5px; color: var(--sm-muted); margin: 16px 0 0; border-top: 1px solid var(--sm-line); padding-top: 10px; }
+
+.sm-flag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--sm-line); }
+.sm-flag-low { background: var(--sm-accent); color: var(--sm-on-accent); border-color: var(--sm-accent); }
+.sm-flag-mid { border-color: var(--sm-accent); color: var(--sm-accent); }
+
+.sm-modal { display: flex; flex-direction: column; gap: 12px; }
+.sm-modal-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.sm-doc {
+    background: #ffffff; color: #1b1b1b; border-radius: var(--sm-radius);
+    padding: 22px; max-width: 720px; font-family: var(--sm-font);
+    border: 1px solid #d8d8d8;
+}
+.sm-doc-top { display: flex; flex-direction: column; gap: 12px; border-bottom: 2px solid #1b1b1b; padding-bottom: 12px; }
+.sm-doc-shop { font-size: 21px; font-weight: 800; }
+.sm-doc-small { font-size: 11.5px; color: #555; margin-top: 2px; }
+.sm-doc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 12px; }
+.sm-doc-meta > div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted #bbb; padding-bottom: 3px; }
+.sm-doc-meta span { color: #666; }
+.sm-doc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 14px; }
+.sm-doc-table th { background: #efefef; text-align: start; padding: 7px 8px; font-size: 11.5px; }
+.sm-doc-table td { padding: 7px 8px; border-bottom: 1px solid #e2e2e2; font-variant-numeric: tabular-nums; }
+.sm-doc-totals { margin-top: 14px; margin-inline-start: auto; max-width: 280px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; }
+.sm-doc-totals > div { display: flex; justify-content: space-between; gap: 10px; }
+.sm-doc-due { border-top: 2px solid #1b1b1b; padding-top: 6px; font-size: 15px; font-weight: 700; }
+.sm-doc-foot { margin-top: 18px; border-top: 1px solid #ddd; padding-top: 8px; font-size: 11px; color: #666; }
+
+@media (min-width: 700px) {
+    .sm-body { grid-template-columns: 190px minmax(0, 1fr); }
+    .sm-nav {
+        flex-direction: column; overflow: visible; border-bottom: 0;
+        border-inline-start: 1px solid var(--sm-line); padding-inline-start: 10px; padding-bottom: 0;
+    }
+    .sm-navlink { width: 100%; text-align: start; }
+    .sm-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sm-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .sm-form { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sm-addrow { grid-template-columns: minmax(0, 1fr) 110px auto; }
+    .sm-totals { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+    .sm-doc-top { flex-direction: row; justify-content: space-between; }
+    .sm-doc-meta { min-width: 260px; }
+    .sm-app { padding: 22px 22px 24px; }
+}
+
+@media (max-width: 560px) {
+    .sm-log th:nth-child(2), .sm-log td:nth-child(2),
+    .sm-log th:nth-child(4), .sm-log td:nth-child(4),
+    .sm-log th:nth-child(6), .sm-log td:nth-child(6),
+    .sm-log th:nth-child(8), .sm-log td:nth-child(8) { display: none; }
+    .sm-items th:nth-child(1), .sm-items td:nth-child(1),
+    .sm-items th:nth-child(3), .sm-items td:nth-child(3),
+    .sm-items th:nth-child(4), .sm-items td:nth-child(4),
+    .sm-items th:nth-child(7), .sm-items td:nth-child(7) { display: none; }
+    .sm-shop { font-size: 20px; }
+    .sm-badge { font-size: 10px; }
+}
+
+/* record form (add / edit / delete + photo) */
+.sm-crud { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.sm-form2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.sm-photo {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    background: var(--sm-panel); border: 1px dashed var(--sm-line);
+    border-radius: var(--sm-radius); padding: 12px; min-height: 120px; justify-content: center;
+}
+.sm-photo img { width: 104px; height: 104px; object-fit: cover; border-radius: 50%; border: 2px solid var(--sm-accent); }
+.sm-photo-empty { font-size: 12px; color: var(--sm-muted); }
+.sm-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: inline-block; border: 1px solid var(--sm-line); }
+.sm-avatar-empty { background: var(--sm-panel-2); }
+.sm-selected td { background: color-mix(in srgb, var(--sm-accent) 16%, transparent); }
+.sm-status { font-size: 12.5px; font-weight: 700; color: var(--sm-accent); margin: 0; }
+.sm-warn { font-size: 12.5px; color: #ffb4a2; margin: 0; }
+.sm-btn-sm { padding: 6px 10px; min-height: 32px; font-size: 12px; }
+.sm-field input[type="file"] { padding: 7px 8px; font-size: 12px; }
+.sm-recs td { vertical-align: middle; }
+
+@media (min-width: 700px) {
+    .sm-crud { grid-template-columns: minmax(0, 1fr) 150px; }
+    .sm-form2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.sm-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+.sm-photo { position: relative; }
+.sm-photo label { cursor: pointer; }
+
+.sm-picks{margin:0 0 12px}
+.sm-search{width:100%;padding:11px 13px;border:1px solid var(--sm-line);border-radius:var(--sm-radius);background:var(--sm-panel);color:var(--sm-ink);font:inherit;margin-bottom:8px}
+.sm-search::placeholder{color:var(--sm-muted)}
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px;max-height:190px;overflow:auto;padding:2px}
+.sm-chip{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--sm-line);border-radius:var(--sm-radius);background:transparent;color:var(--sm-ink);font:inherit;cursor:pointer;text-align:right}
+.sm-chip b{font-weight:700;font-size:13px;line-height:1.3}
+.sm-chip span{font-size:12px;color:var(--sm-muted);white-space:nowrap}
+.sm-chip:hover{border-color:var(--sm-accent);color:var(--sm-accent)}
+.sm-pay{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:14px 0 4px}
+.sm-paid input{width:150px;font-size:18px;font-weight:700}
+.sm-quick{display:flex;gap:6px;flex-wrap:wrap}
+.sm-chip-sm{padding:7px 14px;font-weight:700;font-size:14px}
+.sm-change{display:flex;gap:10px;align-items:baseline;padding:9px 14px;border:1px solid var(--sm-line);border-radius:var(--sm-radius);background:var(--sm-panel)}
+.sm-change span{font-size:13px;color:var(--sm-muted)}
+.sm-change b{font-size:20px}
+.sm-short{border-color:#b3261e;color:#b3261e}
+.sm-short span{color:#b3261e}
+
+.sm-hero { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+.sm-hero-fig { background: var(--sm-panel); border: 1px solid var(--sm-line); border-inline-start: 4px solid var(--sm-accent); border-radius: var(--sm-radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.sm-hero-fig span { font-size: 12px; color: var(--sm-muted); }
+.sm-hero-fig b { font-size: 26px; font-weight: 800; color: var(--sm-ink); font-variant-numeric: tabular-nums; }
+.sm-gauge { background: var(--sm-panel); border: 1px solid var(--sm-line); border-radius: var(--sm-radius); padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sm-gauge i { width: 104px; height: 104px; border-radius: 50%; display: block; background: conic-gradient(var(--sm-accent) var(--p), var(--sm-panel-2) 0); position: relative; }
+.sm-gauge i::after { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--sm-panel); }
+.sm-gauge b { font-size: 17px; font-weight: 800; color: var(--sm-accent); font-variant-numeric: tabular-nums; margin: 8px 0 0; }
+.sm-gauge span { font-size: 11px; color: var(--sm-muted); margin-top: 0; }
+@media (min-width: 700px) {
+    .sm-hero { grid-template-columns: repeat(3, minmax(0,1fr)) 132px; }
+}
+
+</style>
+</head>
+<body>
+<div class="sm-app sm-factory">
+  <div class="sm-top">
+    <div><div class="sm-shop" id="sm-shop"></div><div class="sm-tag" id="sm-tag"></div></div>
+  </div>
+  <div class="sm-body">
+    <nav class="sm-nav" id="sm-nav" aria-label="شاشات البرنامج"></nav>
+    <main class="sm-main" id="sm-main"></main>
+  </div>
+</div>
+<script>window.APP = {"shop": "مصنع كوبيات تيكاوي", "tag": "نظام إدارة إنتاج الكوبيات", "prefix": "INV", "tax": 0.14, "items": [{"code": "CK-008", "name": "كوب ورقي 8 أونصة (ألف)", "cat": "أكواب ورق", "buy": 1050, "sell": 1400, "stock": 10, "min": 10}, {"code": "CK-012", "name": "كوب ورقي 12 أونصة (ألف)", "cat": "أكواب ورق", "buy": 1380, "sell": 1850, "stock": 10, "min": 10}, {"code": "CK-016", "name": "كوب ورقي 16 أونصة (ألف)", "cat": "أكواب ورق", "buy": 1800, "sell": 2400, "stock": 8, "min": 8}, {"code": "CP-009", "name": "كوب بلاستيك 9 أونصة (ألف)", "cat": "أكواب بلاستيك", "buy": 700, "sell": 950, "stock": 12, "min": 12}, {"code": "LD-008", "name": "غطاء مسطح 8 (ألف)", "cat": "أغطية", "buy": 450, "sell": 600, "stock": 20, "min": 20}, {"code": "LD-012", "name": "غطاء مقبب 12 (ألف)", "cat": "أغطية", "buy": 640, "sell": 850, "stock": 20, "min": 20}, {"code": "ST-001", "name": "شفاطة ورقية (ألف)", "cat": "شفاطات", "buy": 260, "sell": 350, "stock": 30, "min": 30}, {"code": "ST-002", "name": "شفاطة بلاستيك (ألف)", "cat": "شفاطات", "buy": 150, "sell": 200, "stock": 20, "min": 20}], "recs": [{"name": "عميل نقدي", "phone": "—"}, {"name": "كافيه الجنتل", "phone": "01001234567"}, {"name": "كافيه النخيل", "phone": "01112345678"}, {"name": "بوفيه الجامعة", "phone": "01223456789"}, {"name": "شركة كاترنج", "phone": "01534567890"}], "suppliers": [{"name": "مصنع الورق الوطني", "phone": "01009876543", "note": "رولات ورق"}, {"name": "شركة البوليمر", "phone": "01117654321", "note": "بلاستيك"}, {"name": "مصنع الأغطية", "phone": "01226543210", "note": "أغطية وشفاطات"}], "invoices": [{"no": "INV-1001", "date": "16/11/2026", "customer": "كافيه الجنتل", "lines": [{"code": "CK-008", "qty": 6}, {"code": "LD-008", "qty": 2}], "pay": "نقدي", "discount": 0}, {"no": "INV-1002", "date": "16/11/2026", "customer": "كافيه النخيل", "lines": [{"code": "CK-012", "qty": 4}, {"code": "LD-012", "qty": 2}], "pay": "كارت", "discount": 0}, {"no": "INV-1003", "date": "17/11/2026", "customer": "بوفيه الجامعة", "lines": [{"code": "CK-016", "qty": 3}, {"code": "ST-001", "qty": 5}], "pay": "نقدي", "discount": 0}, {"no": "INV-1004", "date": "17/11/2026", "customer": "شركة كاترنج", "lines": [{"code": "CP-009", "qty": 5}, {"code": "LD-008", "qty": 2}], "pay": "محفظة", "discount": 0}, {"no": "INV-1005", "date": "18/11/2026", "customer": "كافيه الجنتل", "lines": [{"code": "CK-008", "qty": 9}, {"code": "ST-002", "qty": 6}], "pay": "نقدي", "discount": 5}, {"no": "INV-1006", "date": "19/11/2026", "customer": "كافيه النخيل", "lines": [{"code": "CK-012", "qty": 6}, {"code": "LD-012", "qty": 2}], "pay": "كارت", "discount": 0}, {"no": "INV-1007", "date": "20/11/2026", "customer": "بوفيه الجامعة", "lines": [{"code": "CK-016", "qty": 4}, {"code": "LD-008", "qty": 3}], "pay": "نقدي", "discount": 0}, {"no": "INV-1008", "date": "21/11/2026", "customer": "شركة كاترنج", "lines": [{"code": "CP-009", "qty": 7}, {"code": "ST-001", "qty": 9}], "pay": "محفظة", "discount": 10}, {"no": "INV-1009", "date": "22/11/2026", "customer": "كافيه الجنتل", "lines": [{"code": "CK-008", "qty": 7}, {"code": "LD-008", "qty": 2}], "pay": "نقدي", "discount": 0}, {"no": "INV-1010", "date": "23/11/2026", "customer": "كافيه النخيل", "lines": [{"code": "CK-012", "qty": 5}, {"code": "ST-002", "qty": 4}], "pay": "كارت", "discount": 0}, {"no": "INV-1011", "date": "24/11/2026", "customer": "بوفيه الجامعة", "lines": [{"code": "CK-016", "qty": 4}, {"code": "LD-012", "qty": 2}], "pay": "نقدي", "discount": 0}, {"no": "INV-1012", "date": "25/11/2026", "customer": "شركة كاترنج", "lines": [{"code": "CP-009", "qty": 6}, {"code": "LD-008", "qty": 4}], "pay": "محفظة", "discount": 0}], "nav": [{"key": "dashboard", "label": "لوحة التحكم"}, {"key": "invoice", "label": "فاتورة جديدة"}, {"key": "log", "label": "السجل والبحث"}, {"key": "stock", "label": "الطلبات"}, {"key": "items", "label": "الأصناف"}, {"key": "customers", "label": "العملاء"}, {"key": "suppliers", "label": "الموردين"}, {"key": "reports", "label": "التقارير"}, {"key": "settings", "label": "الإعدادات"}], "labels": {"dashboard": "لوحة التحكم", "invoice": "فاتورة جديدة", "log": "سجل الفواتير والبحث", "items": "الأصناف والأسعار", "customers": "العملاء", "suppliers": "الموردين", "reports": "التقارير", "settings": "الإعدادات", "extra": "الطلبات"}, "extra": {"note": "طلبات العملاء وحالتها ومواعيد التسليم.", "cols": ["رقم الطلب", "العميل", "الكمية", "التسليم", "الحالة", "القيمة"], "rows": [["ORD-2041", "كافيه الجنتل", "6,000", "30/11/2026", "قيد التنفيذ", "8,400.00"], ["ORD-2040", "كافيه النخيل", "8,400", "30/11/2026", "تم الشحن", "11,760.00"], ["ORD-2039", "بوفيه الجامعة", "10,800", "29/11/2026", "تم الشحن", "15,120.00"], ["ORD-2038", "شركة كاترنج", "13,200", "29/11/2026", "متأخر", "18,480.00"], ["ORD-2037", "كافيه الجنتل", "15,600", "28/11/2026", "قيد التنفيذ", "21,840.00"]]}, "hero": true};</script>
+<script>
+/* Vanilla engine for the four shop programs. Reads window.APP. */
+(function () {
+  const C = window.APP;
+  const S = {
+    screen: 'dashboard',
+    invoices: C.invoices.map(function (i) { return JSON.parse(JSON.stringify(i)); }),
+    lines: [{ code: C.items[0].code, qty: 2 }, { code: C.items[2].code, qty: 1 }],
+    customer: C.recs[0].name,
+    pay: 'نقدي',
+    discount: 0,
+    pick: C.items[0].code,
+    qty: 1,
+    search: '',
+    preview: null,
+    recs: C.recs.map(function (r, i) { return { id: i + 1, name: r.name, phone: r.phone, note: r.note || '', photo: r.photo || '' }; }),
+    sel: null,
+    form: { name: '', phone: '', note: '', photo: '' },
+    msg: '',
+    rsearch: '',
+    tax: C.tax,
+    paid: 0,
+    iq: '',
+    focus: '',
+    shop: C.shop,
+  };
+  const esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  const fmt = function (n) { return (Math.round((Number(n) + Number.EPSILON) * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  const num = function (n) { return Number(n).toLocaleString('en-US'); };
+  const item = function (code) { for (let i = 0; i < C.items.length; i++) if (C.items[i].code === code) return C.items[i]; return null; };
+  const today = function () { const d = new Date(); const p = function (x) { return (x < 10 ? '0' : '') + x; }; return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear(); };
+  function totals(lines, discount) {
+    let gross = 0;
+    lines.forEach(function (l) { const it = item(l.code); if (it) gross += it.sell * l.qty; });
+    const disc = Math.min(discount || 0, gross);
+    const net = gross - disc;
+    const tax = Math.round(net * S.tax * 100) / 100;
+    return { gross: gross, disc: disc, net: net, tax: tax, due: net + tax };
+  }
+  function invTotals(inv) { return totals(inv.lines, inv.discount); }
+  function nextNo() { return C.prefix + '-' + (1000 + S.invoices.length + 1); }
+  function liveInv() { return { no: nextNo(), date: today(), customer: S.customer, lines: S.lines, pay: S.pay, discount: S.discount, paid: Number(S.paid) || 0 }; }
+  function byCat() {
+    const m = {};
+    S.invoices.forEach(function (i) { i.lines.forEach(function (l) { const it = item(l.code); if (!it) return; m[it.cat] = m[it.cat] || { qty: 0, total: 0 }; m[it.cat].qty += l.qty; m[it.cat].total += it.sell * l.qty; }); });
+    return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1].total - a[1].total; });
+  }
+  function topItems() {
+    const m = {};
+    S.invoices.forEach(function (i) { i.lines.forEach(function (l) { const it = item(l.code); if (!it) return; m[l.code] = m[l.code] || { qty: 0, total: 0 }; m[l.code].qty += l.qty; m[l.code].total += it.sell * l.qty; }); });
+    return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1].total - a[1].total; }).slice(0, 5);
+  }
+  function stats() {
+    let gross = 0, due = 0;
+    S.invoices.forEach(function (i) { const t = invTotals(i); gross += t.gross; due += t.due; });
+    const count = S.invoices.length;
+    return { gross: gross, due: due, count: count, avg: count ? gross / count : 0 };
+  }
+
+  /* ---------- screens ---------- */
+  function head(t, n) { return '<div class="sm-head"><h2 class="sm-title">' + esc(t) + '</h2><p class="sm-note">' + esc(n) + '</p></div>'; }
+  function kpi(l, v, u) { return '<div class="sm-kpi"><span class="sm-kpi-label">' + esc(l) + '</span><span class="sm-kpi-value">' + v + (u ? '<i class="sm-kpi-unit">' + u + '</i>' : '') + '</span></div>'; }
+  function table(heads, rows, cls) {
+    return '<div class="sm-scroll"><table class="sm-table ' + (cls || '') + '"><thead><tr>' + heads.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  function dashboard() {
+    const st = stats();
+    const cats = byCat();
+    const max = Math.max.apply(null, [1].concat(cats.map(function (c) { return c[1].total; })));
+    const bars = '<ul class="sm-bars">' + cats.map(function (c) {
+      return '<li><span class="sm-bar-label">' + esc(c[0]) + '</span><span class="sm-bar"><i style="width:' + Math.round(c[1].total / max * 100) + '%"></i></span><span class="sm-bar-val">' + fmt(c[1].total) + '</span></li>';
+    }).join('') + '</ul>';
+    const recent = S.invoices.slice(-5).reverse().map(function (i) {
+      return '<tr><td>' + esc(i.no) + '</td><td>' + esc(i.customer) + '</td><td class="sm-num">' + fmt(invTotals(i).due) + '</td></tr>';
+    }).join('');
+    const kpis = C.hero
+      ? '<div class="sm-hero"><div class="sm-hero-fig"><span>إجمالي المبيعات</span><b>' + fmt(st.gross) + '</b></div><div class="sm-hero-fig"><span>عدد الفواتير</span><b>' + num(st.count) + '</b></div><div class="sm-hero-fig"><span>المستحق بعد الضريبة</span><b>' + fmt(st.due) + '</b></div><div class="sm-gauge"><i style="--p:' + Math.min(100, Math.round(st.avg / 5)) + '%"></i><b>' + fmt(st.avg) + '</b><span>متوسط الفاتورة</span></div></div>'
+      : '<div class="sm-kpis">' + kpi('إجمالي المبيعات', fmt(st.gross), 'ج.م') + kpi('عدد الفواتير', num(st.count)) + kpi('المستحق بعد الضريبة', fmt(st.due), 'ج.م') + kpi('متوسط الفاتورة', fmt(st.avg), 'ج.م') + '</div>';
+    return '<div class="sm-screen">' + head(C.labels.dashboard, 'أرقام النهاردة من الفواتير المسجلة في السجل.') + kpis +
+      '<div class="sm-split"><div class="sm-panel"><h3 class="sm-panel-title">آخر الفواتير</h3>' + table(['الفاتورة', 'العميل', 'المستحق'], recent) + '</div>' +
+      '<div class="sm-panel"><h3 class="sm-panel-title">مبيعات الأقسام</h3>' + bars + '</div></div>' +
+      '<div class="sm-actions"><button type="button" class="sm-btn" onclick="A.go(\'invoice\')">افتح شاشة الفاتورة</button><button type="button" class="sm-btn sm-btn-ghost" onclick="A.go(\'log\')">السجل والبحث</button></div></div>';
+  }
+
+  function invoice() {
+    const t = totals(S.lines, S.discount);
+    const q = (S.iq || '').trim();
+    const hits = C.items.filter(function (i) {
+      return !q || i.name.indexOf(q) >= 0 || i.code.toLowerCase().indexOf(q.toLowerCase()) >= 0;
+    }).slice(0, 24);
+    const picks = '<div class="sm-picks">' +
+      '<input id="sm-iq" class="sm-search" type="search" placeholder="ابحث باسم الصنف أو الكود، واضغط عليه يتحط في الفاتورة" value="' + esc(S.iq) + '" oninput="A.searchItems(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();A.addFirst();}">' +
+      '<div class="sm-grid">' + hits.map(function (i) {
+        return '<button type="button" class="sm-chip" onclick="A.quickAdd(\'' + i.code + '\')"><b>' + esc(i.name) + '</b><span>' + fmt(i.sell) + '</span></button>';
+      }).join('') + (hits.length ? '' : '<div class="sm-empty">مفيش صنف بالاسم ده.</div>') + '</div></div>';
+    const paid = Number(S.paid) || 0;
+    const change = Math.round((paid - t.due) * 100) / 100;
+    const payBlock = '<div class="sm-pay">' +
+      '<label class="sm-field sm-paid"><span>المدفوع</span><input id="sm-paid" type="number" min="0" step="0.01" value="' + paid + '" onchange="A.setPaid(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();A.saveInv();}"></label>' +
+      '<div class="sm-quick">' + [50, 100, 200, 500].map(function (a) { return '<button type="button" class="sm-chip sm-chip-sm" onclick="A.payQuick(' + a + ')">' + a + '</button>'; }).join('') +
+      '<button type="button" class="sm-chip sm-chip-sm" onclick="A.payExact()">بالضبط</button></div>' +
+      '<div class="sm-change' + (change < 0 ? ' sm-short' : '') + '"><span>الباقي للعميل</span><b>' + fmt(change) + ' ج.م</b></div></div>';
+    const lineRows = S.lines.length ? S.lines.map(function (l) {
+      const it = item(l.code) || { name: l.code, sell: 0 };
+      return '<tr><td>' + esc(it.name) + '</td><td><input class="sm-qty-input" type="number" min="1" value="' + l.qty + '" onchange="A.qty(\'' + l.code + '\',this.value)"></td><td class="sm-num">' + fmt(it.sell) + '</td><td class="sm-num">' + fmt(it.sell * l.qty) + '</td><td><button type="button" class="sm-del" aria-label="احذف" onclick="A.delLine(\'' + l.code + '\')">×</button></td></tr>';
+    }).join('') : '<tr><td colspan="5" class="sm-empty">مفيش أصناف في الفاتورة. اختار صنف وكمية واضغط أضف الصنف.</td></tr>';
+    return '<div class="sm-screen">' + head(C.labels.invoice, 'اختار العميل والصنف والكمية، والسعر والإجمالي والضريبة بيتحسبوا لوحدهم.') +
+      '<div class="sm-form">' +
+      '<label class="sm-field"><span>العميل</span><select onchange="A.set(\'customer\',this.value)">' + S.recs.map(function (c) { return '<option' + (c.name === S.customer ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="sm-field"><span>طريقة الدفع</span><select onchange="A.set(\'pay\',this.value)">' + ['نقدي', 'كارت', 'محفظة'].map(function (p) { return '<option' + (p === S.pay ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></label>' +
+      '<label class="sm-field"><span>رقم الفاتورة</span><input readonly value="' + esc(nextNo()) + '"></label>' +
+      '<label class="sm-field"><span>التاريخ</span><input readonly value="' + today() + '"></label></div>' +
+      picks +
+      '<div class="sm-addrow"><label class="sm-field sm-grow"><span>الصنف</span><select onchange="A.set(\'pick\',this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();A.addLine();}">' + C.items.map(function (i) { return '<option value="' + i.code + '"' + (i.code === S.pick ? ' selected' : '') + '>' + esc(i.code + ' — ' + i.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="sm-field sm-qty"><span>الكمية</span><input id="sm-qty" type="number" min="1" value="' + S.qty + '" onchange="A.set(\'qty\',this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();A.addLine();}"></label>' +
+      '<button type="button" class="sm-btn" onclick="A.addLine()">أضف الصنف</button></div>' +
+      table(['الصنف', 'الكمية', 'السعر', 'الإجمالي', ''], lineRows, 'sm-lines') +
+      '<div class="sm-totals"><label class="sm-field sm-disc"><span>الخصم</span><input type="number" min="0" value="' + S.discount + '" onchange="A.set(\'discount\',this.value)"></label>' +
+      '<div class="sm-sum"><div><span>الإجمالي</span><b>' + fmt(t.gross) + '</b></div><div><span>الخصم</span><b>' + fmt(t.disc) + '</b></div><div><span>الصافي</span><b>' + fmt(t.net) + '</b></div><div><span>الضريبة</span><b>' + fmt(t.tax) + '</b></div><div class="sm-due"><span>المستحق</span><b>' + fmt(t.due) + ' ج.م</b></div></div></div>' +
+      payBlock +
+      '<div class="sm-actions"><button type="button" class="sm-btn" onclick="A.saveInv()"' + (S.lines.length ? '' : ' disabled') + '>احفظ الفاتورة في السجل</button><button type="button" class="sm-btn sm-btn-ghost" onclick="A.openPreview()"' + (S.lines.length ? '' : ' disabled') + '>معاينة الفاتورة</button><button type="button" class="sm-btn sm-btn-ghost" onclick="A.go(\'log\')">السجل والبحث</button></div></div>';
+  }
+
+  function doc(inv) {
+    const t = invTotals(inv);
+    return '<div class="sm-modal"><div class="sm-modal-bar"><button type="button" class="sm-btn" onclick="A.closePreview()">رجوع</button><span class="sm-hint">معاينة الفاتورة. للطباعة استخدم Ctrl+P من المتصفح.</span></div>' +
+      '<div class="sm-doc"><div class="sm-doc-top"><div><div class="sm-doc-shop">' + esc(S.shop) + '</div><div class="sm-doc-small">' + esc(C.tag) + '</div></div>' +
+      '<div class="sm-doc-meta"><div><span>رقم الفاتورة</span><b>' + esc(inv.no) + '</b></div><div><span>التاريخ</span><b>' + esc(inv.date) + '</b></div><div><span>العميل</span><b>' + esc(inv.customer) + '</b></div><div><span>الدفع</span><b>' + esc(inv.pay) + '</b></div>' + (inv.paid ? '<div><span>المدفوع</span><b>' + fmt(inv.paid) + '</b></div><div><span>الباقي</span><b>' + fmt(Math.round((inv.paid - invTotals(inv).due) * 100) / 100) + '</b></div>' : '') + '</div></div>' +
+      '<table class="sm-doc-table"><thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>' +
+      inv.lines.map(function (l) { const it = item(l.code) || { name: l.code, sell: 0 }; return '<tr><td>' + esc(it.name) + '</td><td>' + num(l.qty) + '</td><td>' + fmt(it.sell) + '</td><td>' + fmt(it.sell * l.qty) + '</td></tr>'; }).join('') +
+      '</tbody></table><div class="sm-doc-totals"><div><span>الإجمالي</span><b>' + fmt(t.gross) + '</b></div><div><span>الخصم</span><b>' + fmt(t.disc) + '</b></div><div><span>الصافي</span><b>' + fmt(t.net) + '</b></div><div><span>الضريبة</span><b>' + fmt(t.tax) + '</b></div><div class="sm-doc-due"><span>المستحق</span><b>' + fmt(t.due) + ' ج.م</b></div></div>' +
+      '<div class="sm-doc-foot">شكراً لتعاملكم معنا — ' + esc(S.shop) + ' — 01006159084</div></div></div>';
+  }
+
+  function log() {
+    const q = S.search.trim();
+    const found = q ? S.invoices.filter(function (i) { return i.customer.indexOf(q) >= 0 || i.no.toLowerCase().indexOf(q.toLowerCase()) >= 0; }) : S.invoices;
+    const rows = found.length ? found.map(function (i) {
+      const t = invTotals(i);
+      return '<tr><td>' + esc(i.no) + '</td><td>' + esc(i.date) + '</td><td>' + esc(i.customer) + '</td><td class="sm-num">' + num(i.lines.length) + '</td><td class="sm-num">' + fmt(t.gross) + '</td><td class="sm-num">' + fmt(t.tax) + '</td><td class="sm-num">' + fmt(t.due) + '</td><td>' + esc(i.pay) + '</td><td><button type="button" class="sm-link" onclick="A.previewAt(' + S.invoices.indexOf(i) + ')">اعرضها</button></td></tr>';
+    }).join('') : '<tr><td colspan="9" class="sm-empty">مفيش فاتورة بالاسم أو الرقم ده. جرّب اسم تاني أو امسح البحث.</td></tr>';
+    return '<div class="sm-screen">' + head(C.labels.log, 'اكتب اسم عميل أو رقم فاتورة، والنتيجة تظهر في نفس الجدول.') +
+      '<div class="sm-searchrow"><label class="sm-field sm-grow"><span>بحث</span><input value="' + esc(S.search) + '" placeholder="اسم عميل أو رقم فاتورة" oninput="A.set(\'search\',this.value)"></label><span class="sm-count">' + num(found.length) + ' فاتورة</span>' +
+      (S.search ? '<button type="button" class="sm-btn sm-btn-ghost" onclick="A.set(\'search\',\'\')">امسح البحث</button>' : '') + '</div>' +
+      table(['الفاتورة', 'التاريخ', 'العميل', 'أصناف', 'الإجمالي', 'الضريبة', 'المستحق', 'الدفع', ''], rows, 'sm-log') + '</div>';
+  }
+
+  function items() {
+    const rows = C.items.map(function (i) {
+      return '<tr><td>' + esc(i.code) + '</td><td>' + esc(i.name) + '</td><td>' + esc(i.cat) + '</td><td class="sm-num">' + fmt(i.buy) + '</td><td class="sm-num">' + fmt(i.sell) + '</td><td class="sm-num">' + fmt(i.sell - i.buy) + '</td><td class="sm-num">' + num(Math.round((i.sell - i.buy) / i.buy * 100)) + '%</td></tr>';
+    }).join('');
+    return '<div class="sm-screen">' + head(C.labels.items, 'الأسعار والهامش محسوبين من سعر الشراء والبيع.') + table(['الكود', 'الصنف', 'القسم', 'شراء', 'بيع', 'الهامش', 'نسبة الهامش'], rows, 'sm-items') + '</div>';
+  }
+
+  function customers() {
+    const q = S.rsearch.trim();
+    const shown = q ? S.recs.filter(function (r) { return r.name.indexOf(q) >= 0 || r.phone.indexOf(q) >= 0 || r.note.indexOf(q) >= 0; }) : S.recs;
+    const rows = shown.length ? shown.map(function (r) {
+      const mine = S.invoices.filter(function (i) { return i.customer === r.name; });
+      const total = mine.reduce(function (s, i) { return s + invTotals(i).due; }, 0);
+      return '<tr class="' + (S.sel === r.id ? 'sm-selected' : '') + '"><td>' + (r.photo ? '<img class="sm-avatar" src="' + r.photo + '" alt="صورة ' + esc(r.name) + '">' : '<span class="sm-avatar sm-avatar-empty"></span>') + '</td><td>' + esc(r.name) + '</td><td class="sm-num">' + esc(r.phone) + '</td><td>' + esc(r.note) + '</td><td class="sm-num">' + num(mine.length) + '</td><td class="sm-num">' + fmt(total) + '</td><td><button type="button" class="sm-link" onclick="A.select(' + r.id + ')">اختار</button></td></tr>';
+    }).join('') : '<tr><td colspan="7" class="sm-empty">مفيش سجل مطابق. امسح البحث أو أضف عميل جديد.</td></tr>';
+    return '<div class="sm-screen">' + head(C.labels.customers, 'سجّل عميل جديد أو عدّل أو احذف، وارفع صورته. البحث بيعمل على الاسم والتليفون والملاحظات.') +
+      '<div class="sm-crud"><div class="sm-form2">' +
+      '<label class="sm-field"><span>الاسم</span><input value="' + esc(S.form.name) + '" placeholder="اسم العميل" oninput="A.form(\'name\',this.value)"></label>' +
+      '<label class="sm-field"><span>التليفون</span><input value="' + esc(S.form.phone) + '" placeholder="01xxxxxxxxx" inputmode="numeric" oninput="A.form(\'phone\',this.value)"></label>' +
+      '<label class="sm-field"><span>ملاحظات</span><input value="' + esc(S.form.note) + '" placeholder="عنوان أو ملاحظة" oninput="A.form(\'note\',this.value)"></label></div>' +
+      '<div class="sm-photo">' + (S.form.photo ? '<img src="' + S.form.photo + '" alt="صورة العميل">' : '<span class="sm-photo-empty">مفيش صورة</span>') +
+      '<input id="sm-photo-input" type="file" accept="image/*" class="sm-file" onchange="A.photo(this)"><label for="sm-photo-input" class="sm-btn sm-btn-ghost sm-btn-sm">ارفع صورة</label>' +
+      (S.form.photo ? '<button type="button" class="sm-btn sm-btn-ghost sm-btn-sm" onclick="A.form(\'photo\',\'\')">شيل الصورة</button>' : '') + '</div></div>' +
+      '<div class="sm-actions"><button type="button" class="sm-btn" onclick="A.addRec()">إضافة</button><button type="button" class="sm-btn sm-btn-ghost" onclick="A.editRec()">تعديل المختار</button><button type="button" class="sm-btn sm-btn-ghost" onclick="A.delRec()">حذف المختار</button><button type="button" class="sm-btn sm-btn-ghost" onclick="A.clearForm()">مسح الحقول</button></div>' +
+      (S.msg ? '<p class="sm-status">' + esc(S.msg) + '</p>' : '') +
+      '<div class="sm-searchrow"><label class="sm-field sm-grow"><span>بحث</span><input value="' + esc(S.rsearch) + '" placeholder="اسم أو تليفون أو ملاحظة" oninput="A.set(\'rsearch\',this.value)"></label><span class="sm-count">' + num(shown.length) + ' من ' + num(S.recs.length) + '</span>' +
+      (S.rsearch ? '<button type="button" class="sm-btn sm-btn-ghost" onclick="A.set(\'rsearch\',\'\')">امسح البحث</button>' : '') + '</div>' +
+      table(['الصورة', 'الاسم', 'التليفون', 'ملاحظات', 'فواتير', 'إجمالي', ''], rows, 'sm-recs') + '</div>';
+  }
+
+  function suppliers() {
+    const rows = C.suppliers.map(function (s) { return '<tr><td>' + esc(s.name) + '</td><td class="sm-num">' + esc(s.phone) + '</td><td>' + esc(s.note) + '</td></tr>'; }).join('');
+    return '<div class="sm-screen">' + head(C.labels.suppliers, 'الموردين وأصناف التوريد.') + table(['المورد', 'التليفون', 'بيورد إيه'], rows) + '</div>';
+  }
+
+  function extra() {
+    const cols = C.extra.cols, rows = C.extra.rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td class="' + (i ? 'sm-num' : '') + '">' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('');
+    return '<div class="sm-screen">' + head(C.labels.extra, C.extra.note) + table(cols, rows) + '</div>';
+  }
+
+  function reports() {
+    const cats = byCat(), top = topItems();
+    const cRows = cats.map(function (c) { return '<tr><td>' + esc(c[0]) + '</td><td class="sm-num">' + num(c[1].qty) + '</td><td class="sm-num">' + fmt(c[1].total) + '</td></tr>'; }).join('');
+    const tRows = top.map(function (t) { const it = item(t[0]) || { name: t[0] }; return '<tr><td>' + esc(it.name) + '</td><td class="sm-num">' + num(t[1].qty) + '</td><td class="sm-num">' + fmt(t[1].total) + '</td></tr>'; }).join('');
+    return '<div class="sm-screen">' + head(C.labels.reports, 'مبيعات الأقسام وأكتر 5 أصناف مبيعاً من الفواتير المسجلة.') +
+      '<div class="sm-split"><div class="sm-panel"><h3 class="sm-panel-title">مبيعات الأقسام</h3>' + table(['القسم', 'كمية', 'إجمالي'], cRows) + '</div>' +
+      '<div class="sm-panel"><h3 class="sm-panel-title">أكتر 5 أصناف</h3>' + table(['الصنف', 'كمية', 'إجمالي'], tRows) + '</div></div></div>';
+  }
+
+  function settings() {
+    return '<div class="sm-screen">' + head(C.labels.settings, 'بيانات المحل ونسبة الضريبة، وكل الشاشات بتقرأ منها.') +
+      '<div class="sm-form">' +
+      '<label class="sm-field"><span>اسم المحل</span><input value="' + esc(S.shop) + '" oninput="A.set(\'shop\',this.value)"></label>' +
+      '<label class="sm-field"><span>المسؤول</span><input readonly value="وحيد عادل"></label>' +
+      '<label class="sm-field"><span>التليفون</span><input readonly value="01006159084"></label>' +
+      '<label class="sm-field"><span>العنوان</span><input readonly value="العاشر من رمضان، الشرقية"></label>' +
+      '<label class="sm-field"><span>نسبة الضريبة</span><input type="number" min="0" max="100" value="' + Math.round(S.tax * 100) + '" onchange="A.setTax(this.value)"></label>' +
+      '<label class="sm-field"><span>العملة</span><input readonly value="ج.م"></label></div></div>';
+  }
+
+  const screens = { dashboard: dashboard, invoice: invoice, log: log, items: items, customers: customers, suppliers: suppliers, stock: extra, reports: reports, settings: settings };
+
+  function render() {
+    document.getElementById('sm-shop').textContent = S.shop;
+    document.getElementById('sm-tag').textContent = C.tag;
+    document.getElementById('sm-nav').innerHTML = C.nav.map(function (n) {
+      return '<a href="#' + n.key + '" class="sm-navlink' + (S.screen === n.key ? ' sm-on' : '') + '" onclick="A.go(\'' + n.key + '\');return false;">' + esc(n.label) + '</a>';
+    }).join('');
+    document.getElementById('sm-main').innerHTML = S.preview ? doc(S.preview) : (screens[S.screen] || dashboard)();
+    if (S.focus) {
+      const f = document.getElementById(S.focus);
+      if (f) { f.focus(); if (f.setSelectionRange && f.type !== 'number') { const n = f.value.length; f.setSelectionRange(n, n); } }
+      S.focus = '';
+    }
+  }
+
+  window.A = {
+    go: function (k) { S.screen = k; S.preview = null; window.scrollTo(0, 0); render(); },
+    set: function (k, v) { S[k] = (k === 'qty' || k === 'discount') ? Number(v) : v; render(); },
+    setTax: function (v) { S.tax = Number(v) / 100; render(); },
+    searchItems: function (v) { S.iq = v; S.focus = 'sm-iq'; render(); },
+    addFirst: function () { const q = (S.iq || '').trim(); const hit = C.items.filter(function (i) { return !q || i.name.indexOf(q) >= 0 || i.code.toLowerCase().indexOf(q.toLowerCase()) >= 0; })[0]; if (hit) { A.quickAdd(hit.code); } },
+    quickAdd: function (code) { const q = Math.max(1, Number(S.qty) || 1); let found = false; S.lines.forEach(function (l) { if (l.code === code) { l.qty += q; found = true; } }); if (!found) { S.lines.push({ code: code, qty: q }); } S.qty = 1; S.focus = 'sm-iq'; render(); },
+    setPaid: function (v) { S.paid = Math.max(0, Number(v) || 0); render(); },
+    payQuick: function (a) { S.paid = a; render(); },
+    payExact: function () { const t = totals(S.lines, S.discount); S.paid = t.due; render(); },
+    addLine: function () { const q = Number(S.qty) || 0; if (q <= 0) return; let found = false; S.lines.forEach(function (l) { if (l.code === S.pick) { l.qty += q; found = true; } }); if (!found) S.lines.push({ code: S.pick, qty: q }); S.qty = 1; render(); },
+    qty: function (code, v) { const q = Math.max(1, Number(v) || 1); S.lines.forEach(function (l) { if (l.code === code) l.qty = q; }); render(); },
+    delLine: function (code) { S.lines = S.lines.filter(function (l) { return l.code !== code; }); render(); },
+    saveInv: function () { if (!S.lines.length) return; S.invoices.push(liveInv()); S.lines = []; S.discount = 0; S.paid = 0; render(); },
+    openPreview: function () { if (!S.lines.length) return; S.preview = liveInv(); render(); },
+    previewAt: function (i) { S.preview = S.invoices[i]; render(); },
+    closePreview: function () { S.preview = null; render(); },
+    form: function (k, v) { S.form[k] = v; render(); },
+    select: function (id) { const r = S.recs.filter(function (x) { return x.id === id; })[0]; if (!r) return; S.sel = id; S.form = { name: r.name, phone: r.phone, note: r.note, photo: r.photo || '' }; S.msg = 'مختار: ' + r.name; render(); },
+    addRec: function () { const n = S.form.name.trim(); if (!n) { S.msg = 'اكتب الاسم الأول قبل الإضافة.'; render(); return; } const id = S.recs.reduce(function (m, r) { return Math.max(m, r.id); }, 0) + 1; S.recs.push({ id: id, name: n, phone: S.form.phone.trim(), note: S.form.note.trim(), photo: S.form.photo }); S.sel = id; S.msg = 'تمت إضافة ' + n + '.'; render(); },
+    editRec: function () { if (S.sel === null) { S.msg = 'اختار سجل من الجدول الأول، وبعدين عدّل.'; render(); return; } const n = S.form.name.trim(); if (!n) { S.msg = 'الاسم ما ينفعش يكون فاضي.'; render(); return; } S.recs.forEach(function (r) { if (r.id === S.sel) { r.name = n; r.phone = S.form.phone.trim(); r.note = S.form.note.trim(); r.photo = S.form.photo; } }); S.msg = 'تم تعديل ' + n + '.'; render(); },
+    delRec: function () { if (S.sel === null) { S.msg = 'اختار سجل من الجدول الأول، وبعدين احذف.'; render(); return; } const gone = S.recs.filter(function (r) { return r.id === S.sel; })[0]; S.recs = S.recs.filter(function (r) { return r.id !== S.sel; }); S.sel = null; S.form = { name: '', phone: '', note: '', photo: '' }; S.msg = 'تم حذف ' + (gone ? gone.name : '') + '.'; render(); },
+    clearForm: function () { S.sel = null; S.form = { name: '', phone: '', note: '', photo: '' }; S.msg = ''; render(); },
+    photo: function (input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      if (f.type.indexOf('image/') !== 0) { S.msg = 'الملف مش صورة. اختار صورة JPG أو PNG.'; render(); return; }
+      const rd = new FileReader();
+      rd.onload = function () {
+        const img = new Image();
+        img.onload = function () {
+          const max = 320, sc = Math.min(1, max / Math.max(img.width, img.height));
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+          const ctx = cv.getContext('2d');
+          if (ctx) { ctx.drawImage(img, 0, 0, cv.width, cv.height); S.form.photo = cv.toDataURL('image/jpeg', 0.82); }
+          else { S.form.photo = String(rd.result); }
+          render();
+        };
+        img.onerror = function () { S.msg = 'الصورة مش مقروءة. جرّب صورة تانية.'; render(); };
+        img.src = String(rd.result);
+      };
+      rd.onerror = function () { S.msg = 'مش قادر أقرأ الملف.'; render(); };
+      rd.readAsDataURL(f);
+    },
+  };
+
+  const start = (location.hash || '').replace('#', '');
+  if (start && screens[start]) S.screen = start;
+  render();
+})();
+
+</script>
+</body>
+</html>
